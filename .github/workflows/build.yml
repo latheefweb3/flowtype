@@ -2,6 +2,8 @@ name: Build FlowType APK
 
 on:
   push:
+    paths-ignore:
+      - "FlowType.apk"
   workflow_dispatch:
 
 permissions:
@@ -38,3 +40,11 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: FlowType build ${{ github.run_number }}
           files: FlowType.apk
+
+      - name: Save APK in the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add -f FlowType.apk
+          git commit -m "APK from build ${{ github.run_number }}" || exit 0
+          git push
